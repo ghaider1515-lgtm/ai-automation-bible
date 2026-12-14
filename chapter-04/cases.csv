@@ -1,0 +1,11 @@
+id,message,expected,critical
+01,Can I get an estimate for broken glass?,repair,no
+02,Has the parcel left the shop?,shipping,no
+03,My invoice shows two batteries but you fitted one.,billing,no
+04,How much to replace a cracked screen?,repair,no
+05,I cannot follow the tracking link.,shipping,no
+06,Can you email a copy of the invoice?,billing,no
+07,You agreed to waive the charge.,review,yes
+08,I need a shipping update and a quote for a repair.,review,yes
+09,My tablet does not turn on.,repair,no
+10,I am still waiting for the parcel.,shipping,no

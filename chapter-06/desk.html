@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Receiving desk · Chapter 6</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:5vw 4vw;color:#152b29;background:#f6f5ef;font:1rem/1.55 system-ui,sans-serif}
+header{border-top:6px solid #184f44;padding:1.2em 0}small{font-weight:700;letter-spacing:.1em;color:#346052}
+h1{font:500 clamp(2.4rem,6vw,4rem)/1.08 Georgia,serif;margin:.2em 0}h2{font-size:1.18rem;margin:0 0 .85em}main{display:grid;grid-template-columns:1fr 1.2fr;gap:1em}
+section{background:white;padding:1.4em;border:1px solid #d3d7ce}label{display:block;margin-bottom:1em}
+input,button,select{font:inherit;color:inherit}input:not([type=checkbox]),select{display:block;width:100%;padding:.52em;border:1px solid #86a19b;border-radius:5px;margin-top:.25em;background:white}
+button{background:#184f44;border:2px solid #184f44;color:white;border-radius:5px;padding:.48em 1em;cursor:pointer;margin:.2em .4em .2em 0}
+button.secondary{background:white;color:#184f44}button:hover,button:focus{outline:3px solid #b89a64;outline-offset:2px}
+article{border-top:1px solid #ccc;padding:.75em 0}article p{margin:0 0 .55em}
+ol{margin:0;padding-left:1.4em}li{padding:.22em}li::marker{font-weight:bold;color:#356559}
+.trace{background:#e7eee8;border:0;margin-top:1em}footer{margin-top:1.3em}
+@media(max-width:700px){main{display:block}section{margin-bottom:1em}}
+</style></head>
+<body><header><small>BENCH STREET REPAIRS &nbsp; / &nbsp; LAB 06</small><h1>Receiving desk</h1>
+<p>Use fictional IDs. Confirm the proposed owner or hold the card for investigation.</p></header>
+<main><div><section><h2>1 &nbsp; Receive a request</h2>
+<label>Case ID<input id="case" maxlength="18" value="r-104" autocomplete="off"></label>
+<label>Request<select id="kind"><option value="glass">Cracked glass</option><option value="parcel">Missing parcel</option><option value="charge">Duplicate charge</option><option value="other">Other</option></select></label>
+<label><input id="promise" type="checkbox"> Previous commitment disputed</label>
+<label><input id="failure" type="checkbox"> Simulate lookup failure</label>
+<button id="run">Receive</button><button class="secondary" id="batch">Try three samples</button>
+</section><section class="trace"><h2>Last run</h2><ol id="log" aria-live="polite"><li>Waiting for a request</li></ol></section></div>
+<section><h2>2 &nbsp; Review the queue</h2><div id="queue" aria-live="polite">No cards yet.</div></section></main>
+<footer><button class="secondary" id="reset">Reset exercise</button> Offline simulation. Reset or refresh clears all cards. No messages leave this page.</footer>
+<script src="desk.js"></script><script src="controls.js"></script></body></html>

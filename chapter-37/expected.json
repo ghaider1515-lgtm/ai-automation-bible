@@ -1,0 +1,21 @@
+{
+  "birch": {
+    "description": "Brass tray \u00b7 4 compartments, sold empty",
+    "category": "storage",
+    "available": 6,
+    "topics": {
+      "shipping": 1,
+      "repair": 1
+    },
+    "status": "staff review"
+  },
+  "cedar": {
+    "description": "Paper labels \u00b7 40 removable labels",
+    "category": "stationery",
+    "available": 1,
+    "topics": {
+      "billing": 1
+    },
+    "status": "staff review"
+  }
+}

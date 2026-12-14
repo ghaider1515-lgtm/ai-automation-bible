@@ -1,0 +1,12 @@
+{
+  "currency":"USD",
+  "illustrative_only":true,
+  "shared_month":"8.00",
+  "request":"0.0004",
+  "worker_month":"20.00",
+  "rows":[
+    {"name":"club","jobs":1500,"burst":10,"seconds":2,"deadline":60},
+    {"name":"startup","jobs":100000,"burst":60,"seconds":4,"deadline":60},
+    {"name":"group","jobs":1200000,"burst":600,"seconds":2,"deadline":60}
+  ]
+}

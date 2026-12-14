@@ -1,0 +1,6 @@
+{
+  "birch":{"plan":"studio","sku":"TR-4","item":"Brass tray","type":"tray","stock":9,"reserved":3,
+    "fact":"4 compartments, sold empty","reviews":["late delivery parcel","broken screen repair"]},
+  "cedar":{"plan":"basic","sku":"TR-4","item":"Paper labels","type":"labels","stock":7,"reserved":6,
+    "fact":"40 removable labels","reviews":["duplicate charge payment"]}
+}

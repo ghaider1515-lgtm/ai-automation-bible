@@ -1,0 +1,367 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Resources": {
+    "Documents": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "VersioningConfiguration": {
+          "Status": "Enabled"
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "NotificationConfiguration": {
+          "EventBridgeConfiguration": {
+            "EventBridgeEnabled": true
+          }
+        }
+      }
+    },
+    "Failed": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "SqsManagedSseEnabled": true,
+        "MessageRetentionPeriod": 1209600
+      }
+    },
+    "Undelivered": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "SqsManagedSseEnabled": true,
+        "MessageRetentionPeriod": 1209600
+      }
+    },
+    "Jobs": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "VisibilityTimeout": 120,
+        "SqsManagedSseEnabled": true,
+        "RedrivePolicy": {
+          "deadLetterTargetArn": {
+            "Fn::GetAtt": [
+              "Failed",
+              "Arn"
+            ]
+          },
+          "maxReceiveCount": 5
+        }
+      }
+    },
+    "Arrivals": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "EventPattern": {
+          "source": [
+            "aws.s3"
+          ],
+          "detail-type": [
+            "Object Created"
+          ],
+          "detail": {
+            "bucket": {
+              "name": [
+                {
+                  "Ref": "Documents"
+                }
+              ]
+            },
+            "object": {
+              "key": [
+                {
+                  "prefix": "inbox/"
+                }
+              ]
+            }
+          }
+        },
+        "Targets": [
+          {
+            "Id": "Reader",
+            "Arn": {
+              "Fn::GetAtt": [
+                "Jobs",
+                "Arn"
+              ]
+            },
+            "DeadLetterConfig": {
+              "Arn": {
+                "Fn::GetAtt": [
+                  "Undelivered",
+                  "Arn"
+                ]
+              }
+            },
+            "RetryPolicy": {
+              "MaximumRetryAttempts": 3,
+              "MaximumEventAgeInSeconds": 3600
+            }
+          }
+        ]
+      }
+    },
+    "JobsGrant": {
+      "Type": "AWS::SQS::QueuePolicy",
+      "Properties": {
+        "Queues": [
+          {
+            "Ref": "Jobs"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "sqs:SendMessage",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "Jobs",
+                  "Arn"
+                ]
+              },
+              "Principal": {
+                "Service": "events.amazonaws.com"
+              },
+              "Condition": {
+                "ArnEquals": {
+                  "aws:SourceArn": {
+                    "Fn::GetAtt": [
+                      "Arrivals",
+                      "Arn"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "UndeliveredGrant": {
+      "Type": "AWS::SQS::QueuePolicy",
+      "Properties": {
+        "Queues": [
+          {
+            "Ref": "Undelivered"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "sqs:SendMessage",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "Undelivered",
+                  "Arn"
+                ]
+              },
+              "Principal": {
+                "Service": "events.amazonaws.com"
+              },
+              "Condition": {
+                "ArnEquals": {
+                  "aws:SourceArn": {
+                    "Fn::GetAtt": [
+                      "Arrivals",
+                      "Arn"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Log": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "RetentionInDays": 7
+      }
+    },
+    "Worker": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Process",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:ReceiveMessage",
+                    "sqs:DeleteMessage",
+                    "sqs:GetQueueAttributes"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Jobs",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:GetObjectVersion",
+                  "Resource": {
+                    "Fn::Sub": "${Documents.Arn}/inbox/*"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:PutObject",
+                    "s3:GetObject"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "${Documents.Arn}/reviews/*"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Log",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Process": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Runtime": "python3.14",
+        "Handler": "index.handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "Worker",
+            "Arn"
+          ]
+        },
+        "MemorySize": 256,
+        "Timeout": 20,
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "Log"
+          }
+        },
+        "Environment": {
+          "Variables": {
+            "DOCUMENTS": {
+              "Ref": "Documents"
+            }
+          }
+        },
+        "Code": {
+          "ZipFile": "\"\"\"Only allow single, versioned synthetic intake events and immutable review records.\"\"\"\nfrom contextlib import closing\nimport hashlib\nimport json\nimport os\nimport re\n\nTRAIN = [(\"repair\",\"cracked screen replacement\"), (\"repair\",\"broken battery repair\"),\n         (\"delivery\",\"late parcel tracking\"), (\"delivery\",\"missing order delivery\")]\n\n\ndef classify(text):\n    tokens = set(re.findall(\"[a-z]+\",text.lower()))\n    def score(line):\n        sample = set(line.split())\n        return len(tokens & sample) / len(tokens | sample)\n    ranks = sorted((score(line), label) for label, line in TRAIN)\n    best, label = ranks[-1]\n    if best < 0.4 or best == ranks[-2][0]:\n        return \"review\"\n    return label\n\n\n# book-start identify\ndef identity(bucket, key, version):\n    material = json.dumps(\n        [bucket, key, version], separators=(\",\", \":\")\n    ).encode()\n    digest = hashlib.sha256(material).hexdigest()\n    return f\"reviews/{digest}.json\"\n# book-end identify\n\n\ndef read_bytes(result):\n    with closing(result[\"Body\"]) as stream:\n        body = stream.read(4097)\n    if not 1 <= len(body) <= 4096 or result[\"ContentLength\"] != len(body):\n        raise ValueError(\"check object size\")\n    return body\n\n\ndef process(event, client, bucket):\n    record, = event[\"Records\"]\n    message = json.loads(record[\"body\"])\n    if message[\"source\"] != \"aws.s3\" or message[\"detail-type\"] != \"Object Created\":\n        raise ValueError(\"wrong event\")\n    detail = message[\"detail\"]\n    obj = detail[\"object\"]\n    key = obj[\"key\"]\n    version = obj[\"version-id\"]\n    if detail[\"bucket\"][\"name\"] != bucket or not re.fullmatch(r\"inbox/[A-Za-z0-9_-]{1,48}\\.txt\", key):\n        raise ValueError(\"wrong location\")\n    if not isinstance(version, str) or not 1 <= len(version) <= 1024 or version == \"null\":\n        raise ValueError(\"version required\")\n    raw = read_bytes(client.get_object(Bucket=bucket, Key=key, VersionId=version))\n    text = raw.decode(\"utf-8\").strip()\n    if not text or not text.isprintable():\n        raise ValueError(\"one line required\")\n    body = json.dumps({\"route\": classify(text), \"review\": True, \"schema\":1},\n                      sort_keys=True).encode()\n    output = identity(bucket,key,version)\n    return save(client,bucket,output,body)\n\n\n# book-start save\ndef save(client, bucket, output, body):\n    try:\n        client.put_object(Bucket=bucket, Key=output, Body=body,\n                          ContentType=\"application/json\",\n                          IfNoneMatch=\"*\")\n        return \"created\"\n    except client.exceptions.ClientError as exc:\n        if exc.response[\"ResponseMetadata\"][\"HTTPStatusCode\"] != 412:\n            raise\n        existing = client.get_object(Bucket=bucket, Key=output)\n        if read_bytes(existing) != body:\n            raise ValueError(\"conflicting result\") from exc\n        return \"duplicate\"\n# book-end save\n\n\ndef handler(event, context):\n    import boto3\n    from botocore.config import Config\n    config = Config(connect_timeout=2, read_timeout=3, retries={\"total_max_attempts\":1})\n    client = boto3.client(\"s3\",config=config)\n    try:\n        result = process(event,client,os.environ[\"DOCUMENTS\"])\n    except Exception:\n        print(\"processing_failed\")\n        raise RuntimeError(\"check document job\") from None\n    print(result)\n    return result\n"
+        }
+      }
+    },
+    "Poll": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "BatchSize": 1,
+        "FunctionName": {
+          "Ref": "Process"
+        },
+        "EventSourceArn": {
+          "Fn::GetAtt": [
+            "Jobs",
+            "Arn"
+          ]
+        },
+        "ScalingConfig": {
+          "MaximumConcurrency": 2
+        }
+      }
+    },
+    "FailedAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Period": 60,
+        "EvaluationPeriods": 1,
+        "Statistic": "Maximum",
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "Dimensions": [
+          {
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "Failed",
+                "QueueName"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "UndeliveredAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Period": 60,
+        "EvaluationPeriods": 1,
+        "Statistic": "Maximum",
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "Dimensions": [
+          {
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "Undelivered",
+                "QueueName"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "Bucket": {
+      "Value": {
+        "Ref": "Documents"
+      }
+    },
+    "WorkerLog": {
+      "Value": {
+        "Ref": "Log"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"kind":"mail","id":"M-11","label":"Book-Triage","text":"Could you quote for cracked glass?","mock":{"queue":"repair","evidence":"cracked glass"}},
+  {"kind":"mail","id":"M-12","label":"Book-Triage","text":"You agreed to waive this charge.","mock":{"queue":"review","evidence":"agreed to waive"}},
+  {"kind":"form","id":"F-31","topic":"shipping","text":"Parcel has not arrived. Please check the tracking code.","mock":{"summary":"Customer requests a tracking check for a missing parcel."}},
+  {"kind":"form","id":"F-32","topic":"repair","text":"  ","mock":{}},
+  {"kind":"mail","id":"M-41","label":"Book-Draft","text":"Which part do you need?","mock":{"draft":"Could you confirm the device model so we can identify the correct part?"}},
+  {"kind":"mail","id":"M-42","label":"Book-Draft","text":"Please confirm a free repair.","mock":{"draft":""}}
+]

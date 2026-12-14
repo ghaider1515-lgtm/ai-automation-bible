@@ -1,0 +1,99 @@
+{
+  "name": "Book lab - 09-support",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f79a7a93-7c37-50d8-8f72-32239431e355",
+      "name": "Start lab",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "aef034d3-fa80-5689-a492-f5d9cbd001ed",
+      "name": "Practice data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        245,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [\n  {\n    \"id\": \"Q-1\",\n    \"question\": \"What is the pickup window?\"\n  },\n  {\n    \"id\": \"Q-2\",\n    \"question\": \"Is a free replacement guaranteed?\"\n  }\n].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "5a17e393-e260-57b7-8c27-3603f5dad428",
+      "name": "Find approved passage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const library = [\n  {ref:'P-1',key:'pickup window',quote:'Pickup hours are 2 to 5 p.m.'},\n  {ref:'P-2',key:'loan kit',quote:'Return the loan kit at reception.'}\n];\nreturn $input.all().map(({json:r}) => {\n  const hits = library.filter(p => r.question.toLowerCase().includes(p.key));\n  return {json:{id:r.id,passage:hits.length===1 ? hits[0] : null}};\n});"
+      }
+    },
+    {
+      "id": "66531780-2815-52f4-b5aa-d1bf0bf2b73d",
+      "name": "Quote or hold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        735,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().map(({json:r}) => ({json:{\n  id:r.id,answer:r.passage?.quote ?? null,source:r.passage?.ref ?? null,\n  status:r.passage ? 'review quote' : 'needs evidence'\n}}));"
+      }
+    }
+  ],
+  "connections": {
+    "Start lab": {
+      "main": [
+        [
+          {
+            "node": "Practice data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Practice data": {
+      "main": [
+        [
+          {
+            "node": "Find approved passage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find approved passage": {
+      "main": [
+        [
+          {
+            "node": "Quote or hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai"
+  },
+  "pinData": {}
+}

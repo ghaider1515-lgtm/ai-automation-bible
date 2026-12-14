@@ -1,0 +1,15 @@
+'use strict';
+byId('reset').onclick();
+byId('run').onclick();
+check(byId('queue').children.length === 1);
+byId('queue').children[0].children[2].onclick();
+check(byId('queue').children[0].children[0].textContent.includes('Confirmed'));
+byId('batch').onclick();
+check(byId('queue').children.length === 4);
+byId('batch').onclick();
+check(byId('queue').children.length === 4);
+byId('reset').onclick();
+check(byId('queue').children.length === 0);
+byId('case').value = 'bad';
+byId('run').onclick();
+check(byId('log').children[0].textContent.includes('R-104'));

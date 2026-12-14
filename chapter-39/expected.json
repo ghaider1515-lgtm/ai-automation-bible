@@ -1,0 +1,17 @@
+{
+  "current": "staff review",
+  "different_shop": "deny",
+  "unverified": "hold",
+  "side_effect": "deny",
+  "expired": "review removal",
+  "evaluation": {
+    "plain": {
+      "errors": 0,
+      "cases": 4
+    },
+    "paraphrase": {
+      "errors": 2,
+      "cases": 4
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "text": "gpt-6.1-terra",
+  "voice": "gpt-realtime-2.1-mini",
+  "speaker": "marin",
+  "embed": "text-embedding-3-small",
+  "transcribe": "gpt-transcribe"
+}

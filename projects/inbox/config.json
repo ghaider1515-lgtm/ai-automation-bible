@@ -1,0 +1,6 @@
+{
+  "provider": "template",
+  "model": "",
+  "min_known_words": 2,
+  "min_odds": 3
+}

@@ -1,0 +1,33 @@
+{
+  "accepted": [
+    {
+      "ticket": "007",
+      "part": "Washer, brass",
+      "units": 2
+    },
+    {
+      "ticket": "009",
+      "part": "Caf\u00e9 sign",
+      "units": 1
+    },
+    {
+      "ticket": "011",
+      "part": "Seal",
+      "units": 3
+    }
+  ],
+  "issues": [
+    {
+      "record": 2,
+      "reason": "zero units"
+    },
+    {
+      "record": 4,
+      "reason": "wrong column count"
+    },
+    {
+      "record": 5,
+      "reason": "repeated ticket"
+    }
+  ]
+}

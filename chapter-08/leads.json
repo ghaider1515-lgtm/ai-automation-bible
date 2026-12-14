@@ -1,0 +1,9 @@
+{
+  "batch": "B-40",
+  "requests": [
+    {"id": "L-01", "scope": "screen replacement", "permission": true},
+    {"id": "L-02", "scope": "battery replacement", "permission": false},
+    {"id": "L-03", "scope": "board repair", "permission": true},
+    {"id": "L-04", "scope": "cracked glass", "permission": true}
+  ]
+}

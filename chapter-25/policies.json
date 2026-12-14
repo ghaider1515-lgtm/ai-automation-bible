@@ -1,0 +1,7 @@
+[
+  {"id":"returns-v3", "role":"desk", "current":true, "text":"Sealed accessories qualify for return within fourteen days. Opened accessories need supervisor review. Bring the original receipt for returns."},
+  {"id":"returns-v2", "role":"desk", "current":false, "text":"Sealed accessories qualify for return within thirty days."},
+  {"id":"loan-v1", "role":"desk", "current":true, "text":"Loan devices are due on Friday. The desk records each loan on a paper slip. Overdue devices need supervisor review."},
+  {"id":"parts-v2", "role":"desk", "current":true, "text":"Replacement screens ship on Tuesdays. Stock counts update every morning. Back orders have no promised dispatch date."},
+  {"id":"reserve-v1", "role":"manager", "current":true, "text":"The reserve fund contains forty dollars."}
+]

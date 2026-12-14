@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket desk · local practice</title>
+<link rel="stylesheet" href="/desk.css">
+<main>
+  <header>REPAIR DESK &nbsp; / &nbsp; LOCAL PRACTICE</header>
+  <h1>Where should this go?</h1>
+  <p>Use invented messages only. This exercise suggests a queue and never sends a reply.</p>
+  <form>
+    <label for="message">Ticket message</label>
+    <textarea id="message" name="message" rows="3" maxlength="300" required>duplicate payment invoice</textarea>
+    <button>Suggest a queue</button>
+    <output aria-live="polite">Waiting for a ticket</output>
+  </form>
+  <footer>Try “cracked screen repair” or “purple umbrella” next.</footer>
+</main>
+<script type="module" src="/client.js"></script>
+</html>

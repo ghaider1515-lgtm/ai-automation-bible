@@ -1,0 +1,94 @@
+{
+  "day": "2026-04-08",
+  "inbox": [
+    {
+      "id": "A1",
+      "status": "open",
+      "subject": "late parcel delivery",
+      "route": "shipping",
+      "draft": "Thanks for getting in touch about delivery. Could you share the order reference so we can check the tracking record?",
+      "folder": "cases/shipping/A1"
+    },
+    {
+      "id": "A2",
+      "status": "closed",
+      "subject": "repair cracked screen",
+      "route": "repair",
+      "draft": "Closed",
+      "folder": "cases/repair/A2"
+    },
+    {
+      "id": "A3",
+      "status": "open",
+      "subject": "duplicate invoice charge",
+      "route": "billing",
+      "draft": "Thank you for flagging the billing question. Could you confirm the invoice reference without sharing card details?",
+      "folder": "cases/billing/A3"
+    }
+  ],
+  "totals": {
+    "open": 2,
+    "closed": 1
+  },
+  "minutes": {
+    "transcript": "This is a synthetic meeting. We decided to move the parts desk. Sam will check the labels by Friday. Do not book a room.",
+    "evidence": [
+      {
+        "kind": "review",
+        "text": "This is a synthetic meeting.",
+        "span": [
+          0,
+          28
+        ]
+      },
+      {
+        "kind": "decision",
+        "text": "We decided to move the parts desk.",
+        "span": [
+          29,
+          63
+        ]
+      },
+      {
+        "kind": "candidate",
+        "text": "Sam will check the labels by Friday.",
+        "span": [
+          64,
+          100
+        ]
+      },
+      {
+        "kind": "restriction",
+        "text": "Do not book a room.",
+        "span": [
+          101,
+          120
+        ]
+      }
+    ],
+    "summary": [
+      "We decided to move the parts desk.",
+      "Do not book a room."
+    ],
+    "tasks": [
+      {
+        "owner": "Sam",
+        "task": "check the labels",
+        "day": "Friday",
+        "source": [
+          64,
+          100
+        ],
+        "status": "confirm date and intent"
+      }
+    ]
+  },
+  "separate_calendar_example": {
+    "proposed": "2026-04-10T10:00:00+04:00",
+    "end": "2026-04-10T11:00:00+04:00",
+    "overlap": true,
+    "state": "hold",
+    "calendar_writes": 0
+  },
+  "outbound": 0
+}

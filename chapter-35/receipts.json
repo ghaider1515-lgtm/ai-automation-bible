@@ -1,0 +1,6 @@
+[
+  {"id":"R1","description":"printer paper and stationery","expected":"office"},
+  {"id":"R2","description":"parcel delivery by courier","expected":"shipping"},
+  {"id":"R3","description":"assorted items","expected":"review"},
+  {"id":"R4","description":"stationery and parcel delivery","expected":"review"}
+]

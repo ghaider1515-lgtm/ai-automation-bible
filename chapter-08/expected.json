@@ -1,0 +1,26 @@
+{
+  "content": {
+    "C-21": "editor review",
+    "C-22": "needs facts"
+  },
+  "requests": {
+    "batch": "B-40",
+    "groups": {
+      "listed": [
+        "L-01",
+        "L-04"
+      ],
+      "no processing": [
+        "L-02"
+      ],
+      "unlisted": [
+        "L-03"
+      ]
+    },
+    "count": 4
+  },
+  "invoices": {
+    "D-21": "approval pending",
+    "D-22": "check arithmetic"
+  }
+}

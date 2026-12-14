@@ -1,0 +1,9 @@
+# A blind routing contest
+
+Beginner with a spreadsheet, Intermediate with Python · 25 minutes. Open cases.csv and hide the expected and critical columns. Work through the ten synthetic messages before inspecting responses.csv. Each response has a candidate alias, an ID, a route, a delay in milliseconds and an incremental charge in whole US cents. All candidate measurements and A–C decisions are invented. The Rule routes match the supplied baseline function. No service or model ran to produce these timings.
+
+From the companion root, run `python3 chapter-04/score.py` and compare results.md. No dependencies beyond Python 3, no data uploads and no local state. Treat the two critical cases, batch cost above ten cents and p95 latency above one second as disqualifiers. The calculation uses nearest rank for p95. With ten rows it selects the slowest result. The median averages the middle two values for this even-sized set.
+
+For a new trial, keep the answer key separate from the runs. Give a reviewer only the message IDs, messages and randomly assigned candidate codes. Have another person keep the code key until scoring ends. Collect one row per candidate and ID. A timeout needs a recorded fallback decision and full elapsed cost, or the trial must be marked incomplete. The program rejects missing and duplicate IDs. Do not drop bad responses to improve a score. If you change the fixture, keep the original copy for the tests.
+
+Costs here exclude labor and fixed expenses. To compare small real API charges, change the cost unit throughout the fixture, scorer, budget and tests to integer millionths of a dollar. Report one-time setup and staff review separately. Use only synthetic cases until the data owner approves access and retention. Delete any temporary copies at the end of the exercise.

@@ -1,0 +1,156 @@
+[
+  {
+    "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "task": "text-generation",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "selected_files": {
+      "README.md": {
+        "bytes": 6772,
+        "sha256": null
+      },
+      "config.json": {
+        "bytes": 861,
+        "sha256": null
+      },
+      "model.safetensors": {
+        "bytes": 269060552,
+        "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+      },
+      "tokenizer.json": {
+        "bytes": 2104556,
+        "sha256": null
+      }
+    },
+    "source": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true",
+    "observed_utc": "2026-12-13T20:08:18+00:00"
+  },
+  {
+    "repo": "black-forest-labs/FLUX.1-schnell",
+    "revision": "169573f54945f633efbe126a40a5676b4228363c",
+    "task": "text-to-image",
+    "license_tag": "apache-2.0",
+    "gated": "auto",
+    "selected_files": {
+      "README.md": {
+        "bytes": 3977,
+        "sha256": null
+      }
+    },
+    "source": "https://huggingface.co/api/models/black-forest-labs/FLUX.1-schnell?blobs=true",
+    "observed_utc": "2026-12-13T20:08:18+00:00"
+  },
+  {
+    "repo": "MoritzLaurer/deberta-v3-base-zeroshot-v1.1-all-33",
+    "revision": "613e8c52c33e2bc0677ada4ad760f693e5e0f581",
+    "task": "zero-shot-classification",
+    "license_tag": "mit",
+    "gated": false,
+    "selected_files": {
+      "README.md": {
+        "bytes": 64781,
+        "sha256": null
+      },
+      "config.json": {
+        "bytes": 1016,
+        "sha256": null
+      },
+      "model.safetensors": {
+        "bytes": 368871908,
+        "sha256": "931a5ebdd83b51e917047911b75ce3b6fe4af3ec2be0feab56d6515c5177f3c5"
+      },
+      "tokenizer.json": {
+        "bytes": 8656646,
+        "sha256": null
+      }
+    },
+    "source": "https://huggingface.co/api/models/MoritzLaurer/deberta-v3-base-zeroshot-v1.1-all-33?blobs=true",
+    "observed_utc": "2026-12-13T20:08:19+00:00"
+  },
+  {
+    "repo": "openai/whisper-tiny.en",
+    "revision": "87c7102498dcde7456f24cfd30239ca606ed9063",
+    "task": "automatic-speech-recognition",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "selected_files": {
+      "README.md": {
+        "bytes": 14861,
+        "sha256": null
+      },
+      "config.json": {
+        "bytes": 1937,
+        "sha256": null
+      },
+      "model.safetensors": {
+        "bytes": 151060136,
+        "sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad"
+      },
+      "preprocessor_config.json": {
+        "bytes": 184990,
+        "sha256": null
+      },
+      "tokenizer.json": {
+        "bytes": 2405679,
+        "sha256": null
+      }
+    },
+    "source": "https://huggingface.co/api/models/openai/whisper-tiny.en?blobs=true",
+    "observed_utc": "2026-12-13T20:08:19+00:00"
+  },
+  {
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "task": "sentence-similarity",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "selected_files": {
+      "README.md": {
+        "bytes": 10502,
+        "sha256": null
+      },
+      "config.json": {
+        "bytes": 612,
+        "sha256": null
+      },
+      "model.safetensors": {
+        "bytes": 90868376,
+        "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+      },
+      "tokenizer.json": {
+        "bytes": 466247,
+        "sha256": null
+      }
+    },
+    "source": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2?blobs=true",
+    "observed_utc": "2026-12-13T20:08:20+00:00"
+  },
+  {
+    "repo": "facebook/detr-resnet-50",
+    "revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+    "task": "object-detection",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "selected_files": {
+      "README.md": {
+        "bytes": 5891,
+        "sha256": null
+      },
+      "config.json": {
+        "bytes": 4592,
+        "sha256": null
+      },
+      "model.safetensors": {
+        "bytes": 166587896,
+        "sha256": "830f5e2eeaada8c8c8281779dcc8ab12833972eb8514ed0a35be6c1d4420ad81"
+      },
+      "preprocessor_config.json": {
+        "bytes": 290,
+        "sha256": null
+      }
+    },
+    "source": "https://huggingface.co/api/models/facebook/detr-resnet-50?blobs=true",
+    "observed_utc": "2026-12-13T20:08:21+00:00"
+  }
+]

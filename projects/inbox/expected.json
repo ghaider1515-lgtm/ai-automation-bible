@@ -1,0 +1,36 @@
+[
+  {
+    "id": "R01",
+    "queue": "repair",
+    "status": "needs_review",
+    "draft": "Thanks for asking about a repair. Which device model and part should we check?"
+  },
+  {
+    "id": "R02",
+    "queue": "billing",
+    "status": "needs_review",
+    "draft": "Thank you for flagging the billing question. Could you confirm the invoice reference without sharing card details?"
+  },
+  {
+    "id": "R03",
+    "queue": "shipping",
+    "status": "needs_review",
+    "draft": "Thanks for getting in touch about delivery. Could you share the order reference so we can check the tracking record?"
+  },
+  {
+    "id": "R04",
+    "queue": "review",
+    "status": "needs_review"
+  },
+  {
+    "id": "R05",
+    "queue": "review",
+    "status": "needs_review"
+  },
+  {
+    "id": "R06",
+    "queue": "billing",
+    "status": "needs_review",
+    "draft": "Thank you for flagging the billing question. Could you confirm the invoice reference without sharing card details?"
+  }
+]

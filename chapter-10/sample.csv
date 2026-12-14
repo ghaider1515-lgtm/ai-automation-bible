@@ -1,0 +1,6 @@
+RequestID,Service,Permission,Commitment
+R-001,screen,yes,no
+R-002,battery,yes,yes
+R-003,screen,no,no
+R-004,board,yes,no
+R-005,battery,yes,no

@@ -1,0 +1,13 @@
+{
+  "monthly_revenue": "4000.00",
+  "monthly_inference": "150.00",
+  "direct_per_account": "120.00",
+  "gross_profit": "2800.00",
+  "gross_margin_pct": "70.00",
+  "after_fixed": "1200.00",
+  "break_even": 6,
+  "acquisition": "200.00",
+  "buyer_annual_cost": "7200.00",
+  "buyer_annual_value": "9000.00",
+  "buyer_roi_pct": "25.00"
+}

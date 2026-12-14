@@ -1,0 +1,34 @@
+{
+  "330": {
+    "locator": "Architecture",
+    "notes": [
+      "The host manages client instances and their permissions.",
+      "MCP exchanges messages using JSON-RPC."
+    ],
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture"
+  },
+  "331": {
+    "locator": "Versioning and Compatibility",
+    "notes": [
+      "Each request declares its protocol version.",
+      "The 2026-07-28 revision has no initial version handshake."
+    ],
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning"
+  },
+  "335": {
+    "locator": "Standard Transports",
+    "notes": [
+      "The two standard transports are stdio and Streamable HTTP.",
+      "Custom transports are also possible."
+    ],
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports"
+  },
+  "336": {
+    "locator": "stdio",
+    "notes": [
+      "The client launches the server as a subprocess.",
+      "The server can send diagnostic text to standard error."
+    ],
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio"
+  }
+}

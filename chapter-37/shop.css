@@ -1,0 +1,12 @@
+body{margin:0;background:#f6f4ea;color:#132f32;font:17px/1.5 system-ui,sans-serif}
+main{max-width:36rem;padding:6vh 5vw;margin:auto}
+header{font-size:.8rem;letter-spacing:.16rem;font-weight:bold}
+h1{font:normal 2.6rem Georgia;margin:1rem 0 0}
+section{padding:1rem 0;border-top:1px solid #577e79}
+h2{margin:0;font-size:1.25rem}
+input,button{font:inherit;padding:.7rem;border-radius:.4rem;border:1px solid #164641}
+input{display:block;box-sizing:border-box;width:100%;margin:.5rem 0}
+button{cursor:pointer;color:white;background:#164641;margin:.25rem .15rem .25rem 0}
+#clear,#resume{color:#164641;background:transparent}
+button:disabled{opacity:.55}
+output{display:block;white-space:pre-line;overflow-wrap:anywhere}

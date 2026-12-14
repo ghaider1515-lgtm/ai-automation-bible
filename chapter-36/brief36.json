@@ -1,0 +1,17 @@
+{
+  "id": "TR-4",
+  "revision": 3,
+  "purpose": "private exercise",
+  "source": "Fictional workshop card 4",
+  "claims": [
+    "The tray is made of brass.",
+    "It has 4 compartments.",
+    "It is sold empty."
+  ],
+  "start": "2027-02-08",
+  "translations": {
+    "fr-FR": ["Le plateau est en laiton.", "Il comporte 4 compartiments.", "Il est vendu vide."],
+    "de-DE": ["Die Schale ist aus Messing.", "Sie hat 4 Fächer.", "Sie wird leer verkauft."]
+  },
+  "terms": {"fr-FR":"laiton", "de-DE":"Messing"}
+}

@@ -1,0 +1,9 @@
+{
+  "turns": ["When do replacement screens ship?", "What about mine?", "When are loan devices due?", "What about opened accessories?", "Opened accessories?", "Human please"],
+  "feedback": ["Excellent service.", "A very poor repair.", "Great repair, terrible wait."],
+  "sales": {
+    "L-01": {"requested": true, "crm": true, "contact": "701", "revision": 2},
+    "L-03": {"requested": true, "crm": true, "contact": "703", "revision": 1},
+    "L-04": {"requested": false, "crm": true, "contact": "704", "revision": 3}
+  }
+}

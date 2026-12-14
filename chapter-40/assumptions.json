@@ -1,0 +1,8 @@
+{
+  "accounts": 10, "monthly_fee": "400", "attempts": 1000,
+  "per_attempt": "0.015", "hosting_per_shop": "25",
+  "support_hours": "2", "support_rate": "40",
+  "overhead": "1000", "marketing": "600", "customers_won": 3,
+  "buyer_setup": "2400", "cases": 600, "minutes_saved": "4",
+  "hour_value": "25", "reusable": "0.75"
+}

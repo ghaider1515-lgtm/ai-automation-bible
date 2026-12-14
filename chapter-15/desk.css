@@ -1,0 +1,13 @@
+:root { color-scheme: light; font: 18px/1.5 system-ui; color:#142e33; background:#f3f1ea }
+main { max-width:33rem; margin:7vh auto; padding:1rem }
+header,footer { color:#466267; font-size:.86rem }
+header { letter-spacing:.12em; font-weight:bold }
+h1 { font: bold clamp(2rem,6vw,3rem)/1.05 Georgia,serif; margin:1.2rem 0 }
+form { display:grid; gap:1rem; margin:1.8rem 0; padding:1.4rem; background:white; border-top:4px solid #00735d }
+label { font-weight:650 }
+textarea,button { padding:.75rem; border:1px solid #58696a; font:inherit; color:inherit; border-radius:.25rem }
+textarea { resize:vertical; min-width:0 }
+button { cursor:pointer; color:white; background:#005847; font-weight:bold }
+button:disabled { opacity:.65 }
+output { padding:.8rem; background:#eaf4ef }
+:focus-visible { outline:3px solid #c95600; outline-offset:3px }

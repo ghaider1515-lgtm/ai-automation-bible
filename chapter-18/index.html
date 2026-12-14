@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document desk · local practice</title>
+<link rel="stylesheet" href="/desk.css">
+<main>
+<header>REPAIR DESK &nbsp; / &nbsp; DOCUMENTS</header>
+<h1>Which tray?</h1>
+<p>Classify a fictional document excerpt. A reviewer makes the final decision. This exercise runs locally.</p>
+<form>
+<label for="note">Sample document text</label>
+<textarea id="note" name="note" rows="4" required maxlength="800">Invoice subtotal and total amount due</textarea>
+<button>Suggest a tray</button>
+<output aria-live="polite">No suggestion yet</output>
+</form>
+<footer>Try “parcel shipped with tracking” and “invoice for repair quote” next.</footer>
+</main>
+<script src="/client.js" type="module"></script>
+</html>

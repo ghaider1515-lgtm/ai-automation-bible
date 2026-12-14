@@ -1,0 +1,132 @@
+{
+  "name": "Book lab - 09-report",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f4ad7baf-acf2-57ee-bce3-28c47a8c7766",
+      "name": "Start lab",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2aa5c067-a00d-594b-9a60-dd69031b694a",
+      "name": "Daily at 17 local",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        440
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 17,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "39e15f19-43be-5fa8-9940-fe442f24fc85",
+      "name": "Practice data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        245,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [\n  {\n    \"id\": \"A1\",\n    \"status\": \"open\"\n  },\n  {\n    \"id\": \"A2\",\n    \"status\": \"closed\"\n  },\n  {\n    \"id\": \"A3\",\n    \"status\": \"open\"\n  },\n  {\n    \"id\": \"A3\",\n    \"status\": \"open\"\n  }\n].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "db3cdb74-37f5-551b-b10f-8ef02acc54ea",
+      "name": "Check case identities",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows = new Map();\nfor (const {json:r} of $input.all()) {\n  if (!r.id || !['open','closed'].includes(r.status)) throw new Error('Invalid case');\n  if (rows.has(r.id) && rows.get(r.id)!==r.status) throw new Error('Conflicting states');\n  rows.set(r.id,r.status);\n}\nreturn Array.from(rows, ([id,status]) => ({json:{id,status}}));"
+      }
+    },
+    {
+      "id": "3fba7eba-11e2-596e-92f0-a04c932d4b43",
+      "name": "Daily count",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        735,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const cases = $input.all();\nconst open = cases.filter(item => item.json.status === 'open').length;\nreturn [{json:{cases:cases.length, open, closed:cases.length-open,\n               report:'Practice queue',status:'review'}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Daily at 17 local": {
+      "main": [
+        [
+          {
+            "node": "Practice data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start lab": {
+      "main": [
+        [
+          {
+            "node": "Practice data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Practice data": {
+      "main": [
+        [
+          {
+            "node": "Check case identities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check case identities": {
+      "main": [
+        [
+          {
+            "node": "Daily count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai"
+  },
+  "pinData": {}
+}

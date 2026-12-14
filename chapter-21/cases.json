@@ -1,0 +1,7 @@
+{
+  "A": {"subject":"late parcel tracking", "records":{"shipping":"delivery damaged", "repair":"inspection booked"}},
+  "B": {"subject":"duplicate charge payment", "records":{"billing":"disputed"}},
+  "C": {"subject":"charged twice cracked screen", "records":{"billing":"disputed","repair":"inspection booked"}},
+  "D": {"subject":"parcel shipping delay", "records":{"shipping":"in transit"}},
+  "E": {"subject":"broken screen repair", "records":{}}
+}

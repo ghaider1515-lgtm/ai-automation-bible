@@ -1,0 +1,99 @@
+{
+  "name": "Book lab - 09-email",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1d90b8df-7b19-5ced-8db1-df977fdfee05",
+      "name": "Start lab",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1f04e3d9-5c57-56fd-ad53-f894f2ceb206",
+      "name": "Practice data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        245,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [\n  {\n    \"id\": \"M-11\",\n    \"note\": \"Quote for cracked glass?\",\n    \"suggestion\": \"repair\",\n    \"quote\": \"cracked glass\"\n  },\n  {\n    \"id\": \"M-12\",\n    \"note\": \"A free repair was promised.\",\n    \"suggestion\": \"review\",\n    \"quote\": \"promised\"\n  }\n].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "3146f0f7-4c43-5db8-9791-90e4fc692720",
+      "name": "Check simulated labels",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().map(({json:r}) => {\n  const supported = ['repair','billing','shipping'].includes(r.suggestion)\n    && typeof r.quote === 'string' && r.quote.trim() && r.note.includes(r.quote);\n  return {json:{id:r.id,queue:supported ? r.suggestion : 'review'}};\n});"
+      }
+    },
+    {
+      "id": "c7d70954-7bc1-5bec-b5f2-55a167fcb056",
+      "name": "Prepare for review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        735,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const questions = new Map([\n  ['repair','Which device needs a repair?'],\n  ['billing','Which invoice should we check?'],\n  ['shipping','Which parcel should we check?']\n]);\nreturn $input.all().map(({json:r}) => ({json:{\n  ...r,draft:questions.get(r.queue) || null,status:'pending'\n}}));"
+      }
+    }
+  ],
+  "connections": {
+    "Start lab": {
+      "main": [
+        [
+          {
+            "node": "Practice data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Practice data": {
+      "main": [
+        [
+          {
+            "node": "Check simulated labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check simulated labels": {
+      "main": [
+        [
+          {
+            "node": "Prepare for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai"
+  },
+  "pinData": {}
+}

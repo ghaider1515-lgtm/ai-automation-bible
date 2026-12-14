@@ -1,0 +1,39 @@
+name: practice38
+x-common: &common
+  build:
+    context: ..
+    dockerfile: chapter-38/Dockerfile
+  read_only: true
+  tmpfs:
+    - /tmp
+  volumes:
+    - state:/state
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 384m
+  pids_limit: 64
+services:
+  setup:
+    <<: *common
+    command: ["python", "-c", "import server37 as s; s.store.init(s.DB) if s.KEYS.exists() else s.configure()"]
+  web:
+    <<: *common
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    command: ["gunicorn","-w","2","-b","0.0.0.0:8037","server37:create_app()"]
+    ports: ["127.0.0.1:8037:8037"]
+  worker:
+    <<: *common
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: "on-failure:3"
+  monitor:
+    <<: *common
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    command: ["python","/app/chapter-38/ops38.py","monitor"]
+volumes:
+  state: {}

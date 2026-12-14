@@ -1,0 +1,8 @@
+case,policy,suggestion,result
+A,repair,repair,match
+B,shipping,review,extra check
+C,billing,billing,match
+D,review,review,match
+E,review,review,match
+F,review,review,match
+G,review,repair,missed exception

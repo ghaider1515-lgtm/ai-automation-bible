@@ -1,0 +1,38 @@
+[
+  {
+    "id": "M-11",
+    "status": "Pending",
+    "target": "Triage",
+    "queue": "repair",
+    "evidence": "cracked glass"
+  },
+  {
+    "id": "M-12",
+    "status": "Pending",
+    "target": "Triage",
+    "queue": "review",
+    "evidence": "agreed to waive"
+  },
+  {
+    "id": "F-31",
+    "status": "Pending",
+    "target": "Summaries",
+    "topic": "shipping",
+    "summary": "Customer requests a tracking check for a missing parcel."
+  },
+  {
+    "id": "F-32",
+    "target": "manual review"
+  },
+  {
+    "id": "M-41",
+    "status": "Pending",
+    "target": "Drafts",
+    "subject": "Review M-41",
+    "body": "Could you confirm the device model so we can identify the correct part?"
+  },
+  {
+    "id": "M-42",
+    "target": "manual review"
+  }
+]

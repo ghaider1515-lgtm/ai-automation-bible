@@ -1,0 +1,5 @@
+candidate,approved,owner,export_test,setup_hours,monthly_hours,monthly_fee
+Existing form,yes,yes,yes,8,2,0
+New hosted tool,no,yes,yes,3,1,15
+Self-hosted tool,yes,no,yes,16,3,12
+Shared script,yes,yes,yes,5,3,0

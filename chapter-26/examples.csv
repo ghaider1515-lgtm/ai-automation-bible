@@ -1,0 +1,29 @@
+split,label,text
+train,service,Replace my cracked phone screen
+train,service,Please check a broken charging port
+train,service,My laptop needs a battery replacement
+train,service,The camera glass is damaged
+train,service,Can someone repair my speaker
+train,service,Please inspect the faulty keyboard
+train,service,The power button is stuck
+train,service,How much to fix a tablet
+train,delivery,The parcel has not arrived
+train,delivery,Track the order I placed
+train,delivery,Where is my shipment now
+train,delivery,Please update my delivery address
+train,delivery,The courier is late
+train,delivery,When will the package ship
+train,delivery,My tracking link has expired
+train,delivery,The box arrived at the wrong house
+dev,service,How can I replace damaged keys
+dev,service,My camera stopped working
+dev,delivery,Has my order left the shop
+dev,delivery,The courier went to another address
+test,service,The display flickers after startup
+test,service,Can you mend a headset
+test,service,The battery drains in an hour
+test,service,Several keys are loose
+test,delivery,Which carrier has my tablet
+test,delivery,The parcel went missing yesterday
+test,delivery,When should the box reach me
+test,delivery,I need a tracking number

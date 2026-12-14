@@ -1,0 +1,1 @@
+{"Records":[{"body":"{\"source\":\"aws.s3\",\"detail-type\":\"Object Created\",\"detail\":{\"bucket\":{\"name\":\"book-example\"},\"object\":{\"key\":\"inbox/A1.txt\",\"version-id\":\"v1\"}}}"}]}

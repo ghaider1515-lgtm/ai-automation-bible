@@ -1,0 +1,6 @@
+{
+  "A":{"revision":1,"subject":"late parcel tracking","complex":false,"external":false,"state":"moving","private":"desk-a@example.invalid"},
+  "B":{"revision":1,"subject":"late parcel delivery","complex":true,"external":true,"state":"damaged","private":"desk-b@example.invalid"},
+  "C":{"revision":1,"subject":"duplicate charge payment","complex":true,"external":false,"state":"disputed","private":"desk-c@example.invalid"},
+  "D":{"revision":1,"subject":"please advise","complex":true,"external":true,"state":"unknown","private":"desk-d@example.invalid"}
+}

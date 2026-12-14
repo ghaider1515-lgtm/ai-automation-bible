@@ -1,0 +1,6 @@
+[
+  {"id":"A","text":"Is the washer ready?","expected":"status"},
+  {"id":"B","text":"Please change my delivery address.","expected":"review"},
+  {"id":"C","text":"Can I pick it up today?","expected":"status"},
+  {"id":"D","text":"Is the bill right?","expected":"review"}
+]

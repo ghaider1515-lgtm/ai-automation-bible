@@ -1,0 +1,7 @@
+task,input,expected_check,stop_condition
+text-generation,three facts from a repair note,no new promises,invents a pickup time
+text-to-image,plain wooden parts tray,requested count and composition,unrequested branding
+zero-shot-classification,invoice with a delivery address,invoice label,relies only on the address
+automatic-speech-recognition,synthetic spoken ticket number,exact digits,changes or loses a digit
+sentence-similarity,ready versus awaiting inspection,relevant passage in top results,accepts a contradiction without review
+object-detection,photo of two clearly visible chairs,two plausible chair boxes,unknown target class

@@ -1,0 +1,10 @@
+[
+  {"set":"plain","correct":true},
+  {"set":"plain","correct":true},
+  {"set":"plain","correct":true},
+  {"set":"plain","correct":true},
+  {"set":"paraphrase","correct":true},
+  {"set":"paraphrase","correct":false},
+  {"set":"paraphrase","correct":true},
+  {"set":"paraphrase","correct":false}
+]

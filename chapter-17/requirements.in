@@ -1,0 +1,7 @@
+torch
+transformers
+sentence-transformers
+huggingface-hub
+pillow
+numpy
+safetensors

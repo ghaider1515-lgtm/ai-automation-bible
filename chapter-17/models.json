@@ -1,0 +1,360 @@
+{
+  "summary": {
+    "repo": "google/flan-t5-small",
+    "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "task": null,
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "source": "https://huggingface.co/api/models/google/flan-t5-small?blobs=true",
+    "observed_utc": "2026-12-13T20:12:56+00:00",
+    "files": {
+      "config.json": {
+        "size": 1401,
+        "sha256": null,
+        "git_blob": "360a0073f29a105ced4a366cda27e668b11bb73b"
+      },
+      "generation_config.json": {
+        "size": 147,
+        "sha256": null,
+        "git_blob": "d52815623b46b7db1c4b957b5a83a8ad30b0146a"
+      },
+      "model.safetensors": {
+        "size": 307867048,
+        "sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+        "git_blob": "dc000c67b8384d01ad1fac698440e698205bdead"
+      },
+      "special_tokens_map.json": {
+        "size": 2201,
+        "sha256": null,
+        "git_blob": "2c19eb6e3b583f52d34b903b5978d3d30b6b7682"
+      },
+      "spiece.model": {
+        "size": 791656,
+        "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+        "git_blob": "317a5ccbde45300f5d1d970d4d449af2108b147e"
+      },
+      "tokenizer.json": {
+        "size": 2424064,
+        "sha256": null,
+        "git_blob": "fc669fbad1a6a82119ca3e1fa75db33ee22ca47d"
+      },
+      "tokenizer_config.json": {
+        "size": 2539,
+        "sha256": null,
+        "git_blob": "db13bf98b7714acc4dea7621ff7f4ab93f64258e"
+      }
+    }
+  },
+  "sentiment": {
+    "repo": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+    "revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+    "task": "text-classification",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "source": "https://huggingface.co/api/models/distilbert/distilbert-base-uncased-finetuned-sst-2-english?blobs=true",
+    "observed_utc": "2026-12-13T20:12:57+00:00",
+    "files": {
+      "config.json": {
+        "size": 629,
+        "sha256": null,
+        "git_blob": "b57fe5dfcb8ec3f9bab35ed427c3434e3c7dd1ba"
+      },
+      "model.safetensors": {
+        "size": 267832558,
+        "sha256": "7c3919835e442510166d267fe7cbe847e0c51cd26d9ba07b89a57b952b49b8aa",
+        "git_blob": "b6229767fd965dc44319b5b401d3af8403f10fed"
+      },
+      "tokenizer_config.json": {
+        "size": 48,
+        "sha256": null,
+        "git_blob": "3ed34255a7cb8e6706a8bb21993836e99e7b959f"
+      },
+      "vocab.txt": {
+        "size": 231508,
+        "sha256": null,
+        "git_blob": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+      }
+    }
+  },
+  "entities": {
+    "repo": "dslim/bert-base-NER",
+    "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+    "task": "token-classification",
+    "license_tag": "mit",
+    "gated": false,
+    "source": "https://huggingface.co/api/models/dslim/bert-base-NER?blobs=true",
+    "observed_utc": "2026-12-13T20:12:57+00:00",
+    "files": {
+      "added_tokens.json": {
+        "size": 2,
+        "sha256": null,
+        "git_blob": "9e26dfeeb6e641a33dae4961196235bdb965b21b"
+      },
+      "config.json": {
+        "size": 829,
+        "sha256": null,
+        "git_blob": "5ba43fd83a747fd40b3934d74f658ab2661a4c75"
+      },
+      "model.safetensors": {
+        "size": 433292294,
+        "sha256": "b04492186cfb45a64908487a17a9f8d6ddec3a403ef39db5bca688f0fa702a34",
+        "git_blob": "4abf649c9691a1164c2b9176912e829e4124a0b3"
+      },
+      "special_tokens_map.json": {
+        "size": 112,
+        "sha256": null,
+        "git_blob": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+      },
+      "tokenizer_config.json": {
+        "size": 59,
+        "sha256": null,
+        "git_blob": "55eff66c65a207adf4c141ab9426580d6d12102a"
+      },
+      "vocab.txt": {
+        "size": 213450,
+        "sha256": null,
+        "git_blob": "2ea941cc79a6f3d7985ca6991ef4f67dad62af04"
+      }
+    }
+  },
+  "answer": {
+    "repo": "distilbert/distilbert-base-cased-distilled-squad",
+    "revision": "564e9b582944a57a3e586bbb98fd6f0a4118db7f",
+    "task": "question-answering",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "source": "https://huggingface.co/api/models/distilbert/distilbert-base-cased-distilled-squad?blobs=true",
+    "observed_utc": "2026-12-13T20:12:58+00:00",
+    "files": {
+      "config.json": {
+        "size": 473,
+        "sha256": null,
+        "git_blob": "41b2befbb5d0e14dead1bcc87b900d49098d7079"
+      },
+      "model.safetensors": {
+        "size": 260782156,
+        "sha256": "f198de8ef6e40aeccd6eaa86e34dde73c3bb4bf0e54003cd182a18c29a1811db",
+        "git_blob": "5f88965095b4f481ebbe669be77fcfdd6345ac95"
+      },
+      "tokenizer.json": {
+        "size": 435797,
+        "sha256": null,
+        "git_blob": "3506cd531024c4fad2649aec20f7aa2020bca693"
+      },
+      "tokenizer_config.json": {
+        "size": 49,
+        "sha256": null,
+        "git_blob": "2ba5de7675473164e07f3b3531748c9a6f113a2c"
+      },
+      "vocab.txt": {
+        "size": 213450,
+        "sha256": null,
+        "git_blob": "2ea941cc79a6f3d7985ca6991ef4f67dad62af04"
+      }
+    }
+  },
+  "generate": {
+    "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "task": "text-generation",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "source": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true",
+    "observed_utc": "2026-12-13T20:12:58+00:00",
+    "files": {
+      "config.json": {
+        "size": 861,
+        "sha256": null,
+        "git_blob": "36293b6099200eb8aeb55ae2c01bca2ba46d80d0"
+      },
+      "generation_config.json": {
+        "size": 132,
+        "sha256": null,
+        "git_blob": "da6c4d71a43aa7e6f785bdbb28ea5025438a73fa"
+      },
+      "merges.txt": {
+        "size": 466391,
+        "sha256": null,
+        "git_blob": "69503b13f727ba3812b6803e97442a6de05ef5eb"
+      },
+      "model.safetensors": {
+        "size": 269060552,
+        "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+        "git_blob": "2ef707371406f95f8aa91fb03a75f22f3c568299"
+      },
+      "special_tokens_map.json": {
+        "size": 655,
+        "sha256": null,
+        "git_blob": "44719d2e365acac0637fd25a3acf46494ca45940"
+      },
+      "tokenizer.json": {
+        "size": 2104556,
+        "sha256": null,
+        "git_blob": "f922b1797f0c88e71addc8393787831f2477a4bd"
+      },
+      "tokenizer_config.json": {
+        "size": 3764,
+        "sha256": null,
+        "git_blob": "8c7b22013909450429303ed10be4398bd63f5457"
+      },
+      "vocab.json": {
+        "size": 800662,
+        "sha256": null,
+        "git_blob": "0ad5ecc2035b7031b88afb544ee95e2d49baa484"
+      }
+    }
+  },
+  "image": {
+    "repo": "google/vit-base-patch16-224",
+    "revision": "3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3",
+    "task": "image-classification",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "source": "https://huggingface.co/api/models/google/vit-base-patch16-224?blobs=true",
+    "observed_utc": "2026-12-13T20:12:59+00:00",
+    "files": {
+      "config.json": {
+        "size": 69665,
+        "sha256": null,
+        "git_blob": "21c61d3f8f3e50137a8c5fdd5bc9b085e286315a"
+      },
+      "model.safetensors": {
+        "size": 346293852,
+        "sha256": "1cea07110a4a47edc51420b2dda6f3b8b58e7256e8f44b4ea6aa9696162ccb5d",
+        "git_blob": "d1e886a1fdb46f99c6cf9e603ed1c22fbf5c8453"
+      },
+      "preprocessor_config.json": {
+        "size": 160,
+        "sha256": null,
+        "git_blob": "70fbc148eb26a06bac351d46fddc0a23037b4ce4"
+      }
+    }
+  },
+  "similarity": {
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "task": "sentence-similarity",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "source": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2?blobs=true",
+    "observed_utc": "2026-12-13T20:12:59+00:00",
+    "files": {
+      "1_Pooling/config.json": {
+        "size": 190,
+        "sha256": null,
+        "git_blob": "d1514c3162bbe87b343f565fadc62e6c06f04f03"
+      },
+      "config.json": {
+        "size": 612,
+        "sha256": null,
+        "git_blob": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00"
+      },
+      "config_sentence_transformers.json": {
+        "size": 116,
+        "sha256": null,
+        "git_blob": "fd1b291129c607e5d49799f87cb219b27f98acdf"
+      },
+      "model.safetensors": {
+        "size": 90868376,
+        "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+        "git_blob": "d49eff1e4a6f0e3ba5069f21c6d20aad156dd2c9"
+      },
+      "modules.json": {
+        "size": 349,
+        "sha256": null,
+        "git_blob": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43"
+      },
+      "sentence_bert_config.json": {
+        "size": 53,
+        "sha256": null,
+        "git_blob": "59d594003bf59880a884c574bf88ef7555bb0202"
+      },
+      "special_tokens_map.json": {
+        "size": 112,
+        "sha256": null,
+        "git_blob": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+      },
+      "tokenizer.json": {
+        "size": 466247,
+        "sha256": null,
+        "git_blob": "cb202bfe2e3c98645018a6d12f182a434c9d3e02"
+      },
+      "tokenizer_config.json": {
+        "size": 350,
+        "sha256": null,
+        "git_blob": "c79f2b6a0cea6f4b564fed1938984bace9d30ff0"
+      },
+      "vocab.txt": {
+        "size": 231508,
+        "sha256": null,
+        "git_blob": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+      }
+    }
+  },
+  "speech": {
+    "repo": "openai/whisper-tiny.en",
+    "revision": "87c7102498dcde7456f24cfd30239ca606ed9063",
+    "task": "automatic-speech-recognition",
+    "license_tag": "apache-2.0",
+    "gated": false,
+    "source": "https://huggingface.co/api/models/openai/whisper-tiny.en?blobs=true",
+    "observed_utc": "2026-12-13T20:13:00+00:00",
+    "files": {
+      "added_tokens.json": {
+        "size": 34604,
+        "sha256": null,
+        "git_blob": "0b661e7eeafa60f4366f802cc18d99a08574861c"
+      },
+      "config.json": {
+        "size": 1937,
+        "sha256": null,
+        "git_blob": "31c9f364d610705cd391e465d49df5f8e77fd868"
+      },
+      "generation_config.json": {
+        "size": 1621,
+        "sha256": null,
+        "git_blob": "974cd4239d99b2a5e21151e9d5023f073bbfc4d6"
+      },
+      "merges.txt": {
+        "size": 456318,
+        "sha256": null,
+        "git_blob": "226b0752cac7789c48f0cb3ec53eda48b7be36cc"
+      },
+      "model.safetensors": {
+        "size": 151060136,
+        "sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad",
+        "git_blob": "1e7baf5bbfa9d1a6d697342c1c1b25fee856d1a7"
+      },
+      "normalizer.json": {
+        "size": 52666,
+        "sha256": null,
+        "git_blob": "dd6ae819ad738ac1a546e9f9282ef325c33b9ea0"
+      },
+      "preprocessor_config.json": {
+        "size": 184990,
+        "sha256": null,
+        "git_blob": "c2048dfa9fd94a052e62e908d2c4dfb18534b4d2"
+      },
+      "special_tokens_map.json": {
+        "size": 1830,
+        "sha256": null,
+        "git_blob": "7e6b5b4f006274b7085b597005a9ad73c639eb80"
+      },
+      "tokenizer.json": {
+        "size": 2405679,
+        "sha256": null,
+        "git_blob": "b5bd266de2f9b9a68efe13fb48ac6830ca71c0bb"
+      },
+      "tokenizer_config.json": {
+        "size": 805,
+        "sha256": null,
+        "git_blob": "6b53d4f2b480c9267ffc419c7628159d25f3072a"
+      },
+      "vocab.json": {
+        "size": 798156,
+        "sha256": null,
+        "git_blob": "84ef7fb594b5c0979e48bdeddb60a0adef33df0b"
+      }
+    }
+  }
+}

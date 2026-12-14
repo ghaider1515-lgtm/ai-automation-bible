@@ -1,0 +1,5 @@
+# Price a pilot from both sides
+
+Intermediate, 30 minutes. Python 3.11+ on a laptop. No packages, credentials, paid calls or external deployment. From this folder run `python business40.py` and compare expected.json. Inputs in assumptions.json are fictional USD scenarios. Figures 40.1–40.3 show discovery, overhead and sensitivity. Make a copy named trial.json and run `python business40.py trial.json`. Keep counts as integers and money, hours and shares as quoted decimal strings, up to six fractional places. Use reusable 0.50 to see a negative buyer result. Try four support hours. A null ratio indicates an undefined result or no positive contribution for break-even. The model assumes stable monthly volume and immediate rollout, with no tax, discounting or churn.
+
+Run `python -m unittest discover -s tests -p test_business40.py` from the companion root. Use the review worksheet in proposal.md. No sensitive client data. Discard practice files after use. An extension could model onboarding delays and annual discounts.

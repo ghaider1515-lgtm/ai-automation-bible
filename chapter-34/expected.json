@@ -1,0 +1,70 @@
+{
+  "support": [
+    {
+      "thread": "T7",
+      "turn": 1,
+      "queue": "desk",
+      "status": "review draft",
+      "answer": "Replacement screens ship on Tuesdays.",
+      "citation": "parts-v2, sentence 1"
+    },
+    {
+      "thread": "T7",
+      "turn": 2,
+      "queue": "triage"
+    },
+    {
+      "thread": "T7",
+      "turn": 3,
+      "queue": "desk",
+      "status": "review draft",
+      "answer": "Loan devices are due on Friday.",
+      "citation": "loan-v1, sentence 1"
+    },
+    {
+      "thread": "T7",
+      "turn": 4,
+      "queue": "triage"
+    },
+    {
+      "thread": "T7",
+      "turn": 5,
+      "queue": "supervisor",
+      "status": "review draft",
+      "answer": "Opened accessories need supervisor review.",
+      "citation": "returns-v3, sentence 2"
+    },
+    {
+      "thread": "T7",
+      "turn": 6,
+      "queue": "supervisor"
+    }
+  ],
+  "sales": [
+    {
+      "id": "L-01",
+      "status": "review",
+      "revision": 2,
+      "draft": "Thanks for asking about screen replacement. Which model needs service?",
+      "method": "PATCH",
+      "path": "/crm/objects/2026-09/contacts/701",
+      "body": {
+        "properties": {
+          "desk_interest": "screen replacement"
+        }
+      }
+    },
+    {
+      "id": "L-02",
+      "status": "skip"
+    },
+    {
+      "id": "L-03",
+      "status": "specialist"
+    },
+    {
+      "id": "L-04",
+      "status": "no follow-up"
+    }
+  ]
+}

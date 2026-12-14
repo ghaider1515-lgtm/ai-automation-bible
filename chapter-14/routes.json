@@ -1,0 +1,7 @@
+{
+  "preferred": "claude",
+  "backup": "gemini",
+  "approved": ["claude", "gemini"],
+  "models": {"claude": "claude-sonnet-5-5", "gemini": "gemini-3.5-flash-lite"},
+  "versions": {"claude": "2026-10-21", "gemini": "2026-05-20"}
+}

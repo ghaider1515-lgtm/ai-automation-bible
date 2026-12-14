@@ -1,0 +1,8 @@
+[
+  "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "black-forest-labs/FLUX.1-schnell",
+  "MoritzLaurer/deberta-v3-base-zeroshot-v1.1-all-33",
+  "openai/whisper-tiny.en",
+  "sentence-transformers/all-MiniLM-L6-v2",
+  "facebook/detr-resnet-50"
+]

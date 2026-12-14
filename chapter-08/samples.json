@@ -1,0 +1,10 @@
+{
+  "content": [
+    {"id":"C-21","fact":"The shop accepts tablet stands for recycling on Fridays.","audience":"local customers","draft":"What to bring when recycling a tablet stand on Friday"},
+    {"id":"C-22","fact":"","audience":"local customers","draft":"Saturday discounts"}
+  ],
+  "invoices": [
+    {"id":"D-21","text":"Reference FN-41. Parts $40.00. Tax $2.00. Total $42.00.","fields":{"reference":"FN-41","subtotal":"40.00","tax":"2.00","total":"42.00"}},
+    {"id":"D-22","text":"Reference FN-42. Parts $40.00. Tax $2.00. Total $47.00.","fields":{"reference":"FN-42","subtotal":"40.00","tax":"2.00","total":"47.00"}}
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "calendar": [
+    {
+      "date": "2027-02-08",
+      "channel": "article",
+      "title": "What comes with the tray?",
+      "body": "Imagine unpacking a tray for your first repair. What would you still need to supply?\n\nThe tray is made of brass. It has 4 compartments. It is sold empty.\n\nBefore ordering, list the parts you want to sort. Ask for the inside measurements if a particular piece needs to fit.",
+      "source": "Fictional workshop card 4",
+      "lines": [
+        1,
+        2,
+        3
+      ],
+      "revision": 3,
+      "hash": "2ec956a86077f20fd4b68f84d529e38947e52e7ff6c3dd7ed44adfbe72625cea",
+      "state": "editorial review"
+    },
+    {
+      "date": "2027-02-10",
+      "channel": "social",
+      "title": "Sorting small parts?",
+      "body": "Consider the TR-4 tray. It has 4 compartments. It is sold empty.",
+      "source": "Fictional workshop card 4",
+      "lines": [
+        2,
+        3
+      ],
+      "revision": 3,
+      "hash": "2ec956a86077f20fd4b68f84d529e38947e52e7ff6c3dd7ed44adfbe72625cea",
+      "state": "editorial review"
+    },
+    {
+      "date": "2027-02-12",
+      "channel": "catalog",
+      "title": "TR-4",
+      "body": "The tray is made of brass. It has 4 compartments. It is sold empty.",
+      "source": "Fictional workshop card 4",
+      "lines": [
+        1,
+        2,
+        3
+      ],
+      "revision": 3,
+      "hash": "2ec956a86077f20fd4b68f84d529e38947e52e7ff6c3dd7ed44adfbe72625cea",
+      "state": "editorial review"
+    }
+  ],
+  "locales": {
+    "fr-FR": {
+      "lines": [
+        "Le plateau est en laiton.",
+        "Il comporte 4 compartiments.",
+        "Il est vendu vide."
+      ],
+      "hash": "2ec956a86077f20fd4b68f84d529e38947e52e7ff6c3dd7ed44adfbe72625cea",
+      "origin": "exercise file",
+      "flags": [],
+      "state": "bilingual review"
+    },
+    "de-DE": {
+      "lines": [
+        "Die Schale ist aus Messing.",
+        "Sie hat 4 Fächer.",
+        "Sie wird leer verkauft."
+      ],
+      "hash": "2ec956a86077f20fd4b68f84d529e38947e52e7ff6c3dd7ed44adfbe72625cea",
+      "origin": "exercise file",
+      "flags": [],
+      "state": "bilingual review"
+    }
+  },
+  "audio": {
+    "internal_note": "We decided to move the parts desk. Do not book a room.",
+    "source": "practice meeting",
+    "scope": "internal review only",
+    "publish": false
+  },
+  "publications": 0
+}
